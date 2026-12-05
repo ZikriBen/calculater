@@ -96,6 +96,15 @@ export const DRILL_MODES = [
     component: lazy(() => import("@/pages/drills/IntegerOps")),
   },
   {
+    id: "turtle-game",
+    subject: "math",
+    label: "הצב המצייר",
+    emoji: "🐢",
+    grades: ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ז'", "ח'"],
+    topics: ["תכנות בבלוקים", "צורות", "זוויות", "לולאות"],
+    component: lazy(() => import("@/pages/drills/TurtleGame")),
+  },
+  {
     id: "alphabet-practice",
     subject: "english",
     label: "אותיות ABC",

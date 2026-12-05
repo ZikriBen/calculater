@@ -29,7 +29,7 @@ export const TEACHERS = [
       "chat", "practice",
       "number-line", "vertical-add", "vertical-sub", "vertical-multiplication",
       "division-remainder", "long-division", "pizza-fractions", "integer-ops",
-      "times-table-sprint", "clock-reading",
+      "times-table-sprint", "clock-reading", "turtle-game",
     ],
     // Hebrew labels used in prompts and UI strings.
     // roleDative — used like "מורה לחשבון" (teacher OF X).
