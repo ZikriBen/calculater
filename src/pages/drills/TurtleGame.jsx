@@ -364,7 +364,7 @@ export default function TurtleGame() {
     >
       <header className={`flex-none bg-white/70 backdrop-blur-md border-b ${theme.borderSoft} flex items-center gap-3 px-4 py-1.5 [@media(max-height:640px)]:py-0.5 max-[759px]:flex-wrap`}>
         <button
-          onClick={() => navigate("/chat")}
+          onClick={() => navigate("/games")}
           className="flex items-center gap-1.5 text-purple-500 hover:text-purple-700 text-sm font-medium transition-colors"
         >
           <ArrowRight className="w-4 h-4" />

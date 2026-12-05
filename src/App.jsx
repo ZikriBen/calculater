@@ -8,9 +8,10 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Chat from "./pages/Chat";
 import Practice from "./pages/Practice";
 import TeacherPicker from "./pages/TeacherPicker";
+import Games from "./pages/Games";
 import { Suspense, useEffect } from "react";
 import { STUDENT, themeTokens, useStudent } from "@/lib/student";
-import { drillById } from "@/lib/drillModes";
+import { drillById, isGameDrill } from "@/lib/drillModes";
 import { useActiveTeacher } from "@/lib/teachers";
 
 const TitleSync = () => {
@@ -47,7 +48,8 @@ const AuthenticatedApp = () => {
       <Route path="/chat" element={<RequireTeacher><Chat /></RequireTeacher>} />
       <Route path="/practice" element={<RequireTeacher><Practice /></RequireTeacher>} />
       <Route path="/practice/vertical" element={<Navigate to="/practice/vertical-multiplication" replace />} />
-      <Route path="/practice/:drillId" element={<RequireTeacher><DrillRoute /></RequireTeacher>} />
+      <Route path="/games" element={<Games />} />
+      <Route path="/practice/:drillId" element={<DrillGate />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
@@ -57,6 +59,13 @@ const RequireTeacher = ({ children }) => {
   const teacher = useActiveTeacher();
   if (!teacher) return <Navigate to="/" replace />;
   return children;
+};
+
+// Games (subject "games") are playable without picking a teacher.
+const DrillGate = () => {
+  const { drillId } = useParams();
+  if (isGameDrill(drillId)) return <DrillRoute />;
+  return <RequireTeacher><DrillRoute /></RequireTeacher>;
 };
 
 const DrillRoute = () => {

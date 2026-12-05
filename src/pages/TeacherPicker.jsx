@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { STUDENT, themeTokens, useStudent } from "@/lib/student";
 import { TEACHERS, setActiveTeacher } from "@/lib/teachers";
+import { GAMES_CATEGORY } from "@/lib/games";
+import { gameDrills } from "@/lib/drillModes";
 import StudentSettings from "@/components/StudentSettings";
 
 const COLOR_STYLES = {
@@ -12,6 +14,7 @@ const COLOR_STYLES = {
   indigo:  { card: "from-indigo-400 via-blue-400 to-cyan-400",    ring: "ring-indigo-200 hover:ring-indigo-400",  label: "text-indigo-700"  },
   slate:   { card: "from-slate-400 via-gray-400 to-zinc-400",     ring: "ring-slate-200 hover:ring-slate-400",    label: "text-slate-700"   },
   violet:  { card: "from-violet-400 via-purple-400 to-indigo-400",ring: "ring-violet-200 hover:ring-violet-400",  label: "text-violet-700"  },
+  fuchsia: { card: "from-fuchsia-400 via-pink-400 to-orange-400", ring: "ring-fuchsia-200 hover:ring-fuchsia-400",label: "text-fuchsia-700" },
 };
 
 const COMING_SOON = [
@@ -73,6 +76,28 @@ export default function TeacherPicker() {
               </button>
             );
           })}
+
+          {gameDrills().length > 0 && (() => {
+            const g = GAMES_CATEGORY;
+            const c = COLOR_STYLES[g.color] || COLOR_STYLES.purple;
+            const n = gameDrills().length;
+            return (
+              <button
+                key={g.id}
+                id="games-card"
+                onClick={() => navigate(g.path)}
+                className={`group text-right bg-white rounded-3xl p-4 shadow-sm ring-2 ${c.ring} transition-all hover:shadow-lg hover:-translate-y-0.5`}
+              >
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.card} flex items-center justify-center text-2xl shadow-md mb-2`}>
+                  {g.emoji}
+                </div>
+                <div className={`text-lg font-black ${c.label}`}>{g.name}</div>
+                <div className="text-[11px] text-gray-500 mt-1 leading-tight">
+                  {n === 1 ? "משחק אחד" : `${n} משחקים`} · בלי מורה
+                </div>
+              </button>
+            );
+          })()}
 
           {COMING_SOON.map((t) => {
             const c = COLOR_STYLES[t.color] || COLOR_STYLES.slate;

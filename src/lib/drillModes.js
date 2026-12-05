@@ -97,7 +97,7 @@ export const DRILL_MODES = [
   },
   {
     id: "turtle-game",
-    subject: "math",
+    subject: "games",
     label: "הצב המצייר",
     emoji: "🐢",
     grades: ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ז'", "ח'"],
@@ -216,5 +216,11 @@ export const DRILL_MODES = [
 
 export const drillsForGrade = (grade, subject = "math") =>
   DRILL_MODES.filter(d => d.subject === subject && d.grades.includes(grade));
+
+// Interactive games are a standalone category (see src/lib/games.js), not tied
+// to a teacher: any entry with subject "games" shows up on the /games hub.
+export const GAME_SUBJECT = "games";
+export const gameDrills = () => DRILL_MODES.filter(d => d.subject === GAME_SUBJECT);
+export const isGameDrill = (id) => DRILL_MODES.some(d => d.id === id && d.subject === GAME_SUBJECT);
 
 export const drillById = (id) => DRILL_MODES.find(d => d.id === id);

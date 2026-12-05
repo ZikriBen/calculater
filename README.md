@@ -8,8 +8,10 @@ that supports AWS Bedrock, OpenAI, and Together AI as providers.
 - Hebrew chat tutor with gender-aware language
 - Daily practice drills tailored per grade (א'–ו')
 - Interactive vertical multiplication (כפל מאונך) drill
-- "הצב המצייר" — Hebrew Blockly turtle-drawing coding game (10 levels, pixel check,
-  progress in localStorage). Levels are a data list in `src/lib/turtleLevels.js`.
+- "משחקים אינטראקטיביים" — a games category on the home screen (`/games`), no teacher
+  needed. Add a game = a `DRILL_MODES` entry with `subject: "games"`.
+  First game: "הצב המצייר", a Hebrew Blockly turtle-drawing coding game (10 levels,
+  pixel check, progress in localStorage; levels in `src/lib/turtleLevels.js`).
 - Exam image upload + analysis (vision)
 - Per-student settings: name, gender, grade, theme
 
