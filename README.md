@@ -12,6 +12,14 @@ that supports AWS Bedrock, OpenAI, and Together AI as providers.
   needed. Add a game = a `DRILL_MODES` entry with `subject: "games"`.
   First game: "הצב המצייר", a Hebrew Blockly turtle-drawing coding game (10 levels,
   pixel check, progress in localStorage; levels in `src/lib/turtleLevels.js`).
+  - "מבוך הרובוט" — Blockly maze about conditions and loops (10 levels, block limits;
+    levels `src/lib/mazeLevels.js`, interpreter `src/lib/mazeEngine.js`).
+  - "סודוקו" — kids sudoku 4×4 / 6×6 / 9×9 with a unique-solution generator, hints
+    and error highlighting (`src/lib/sudokuLevels.js`, `src/lib/sudokuEngine.js`).
+  - "דגלים ומפות" — flag quiz and click-on-the-map (world regions + Israeli cities),
+    offline vector maps (`src/lib/flagsLevels.js`, `src/lib/flagsEngine.js`).
+  Shared game UI: `src/components/games/GameShell.jsx`. Third-party data and
+  licenses: `THIRD_PARTY.md`.
 - Exam image upload + analysis (vision)
 - Per-student settings: name, gender, grade, theme
 
