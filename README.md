@@ -18,6 +18,10 @@ that supports AWS Bedrock, OpenAI, and Together AI as providers.
     and error highlighting (`src/lib/sudokuLevels.js`, `src/lib/sudokuEngine.js`).
   - "דגלים ומפות" — flag quiz and click-on-the-map (world regions + Israeli cities),
     offline vector maps (`src/lib/flagsLevels.js`, `src/lib/flagsEngine.js`).
+  - "הציפור המעופפת" — Blockly bird: headings in degrees, x/y coordinates and
+    conditions (10 levels; `src/lib/birdLevels.js`, `src/lib/birdEngine.js`).
+  - "המלחין הקטן" — Blockly music: functions (named melodies), two-voice canon,
+    WebAudio synth (10 levels; `src/lib/musicLevels.js`, `src/lib/musicEngine.js`).
   Shared game UI: `src/components/games/GameShell.jsx`. Third-party data and
   licenses: `THIRD_PARTY.md`.
 - Exam image upload + analysis (vision)

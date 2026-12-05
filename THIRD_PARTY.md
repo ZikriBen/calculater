@@ -21,3 +21,14 @@ plain geographic facts typed in by hand (`src/lib/flagsLevels.js`).
   progressive level structure. The maps, the robot character ("בוטי"), the art (drawn
   in code on a canvas) and the Hebrew texts are original to this project; Blockly
   Games' Hebrew translation (`json/he.json`) was only consulted for terminology.
+- **הציפור המעופפת** (`src/lib/bird*.js`, `src/pages/drills/BirdGame.jsx`) is inspired
+  by Blockly Games "Bird" (Apache-2.0): a bird that flies by heading in degrees,
+  conditions on "no worm" and on x / y coordinates. The levels, walls, the bird,
+  worm and nest drawings (canvas code) and the texts are original.
+- **המלחין הקטן** (`src/lib/music*.js`, `src/pages/drills/MusicGame.jsx`) is inspired
+  by Blockly Games "Music" (Apache-2.0): note blocks, named melodies (functions)
+  and several "start" voices. Sound is synthesized with WebAudio in
+  `src/lib/musicAudio.js` (no audio samples). The tunes are traditional /
+  public domain: Frère Jacques, Hänschen klein (the tune of "יונתן הקטן"),
+  Ah vous dirai-je maman (Twinkle Twinkle), Beethoven's Ode to Joy and
+  Mary Had a Little Lamb — tunes only, no lyrics are included.
